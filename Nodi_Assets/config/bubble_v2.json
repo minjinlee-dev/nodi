@@ -1,0 +1,10 @@
+{
+  "scale": 2,
+  "corners": {
+    "bubble_board": 64, "bubble_board_danger": 64, "cmd_box": 40,
+    "btn_deny": 36, "btn_memo": 36, "btn_allow": 36, "btn_always": 36
+  },
+  "tail": { "w": 30, "h": 20, "overlap": 3 },
+  "tag": { "w": 36, "h": 20 },
+  "dots": { "w": 36, "h": 12 }
+}

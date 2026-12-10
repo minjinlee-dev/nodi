@@ -1,0 +1,51 @@
+{
+  "_설명": "동작 정보 파일입니다. 새 동작은 여기에 항목만 추가하면 됩니다. 칸 번호는 시트의 왼쪽 위부터 0~11(4열×3행). mode: loop(반복) / once(한 번) / hold(한 번 재생 후 마지막 칸 유지) / static(정지). introCount: 앞의 몇 칸을 한 번만 재생한 뒤 나머지를 반복. outro: 반복을 끝낼 때 재생하는 칸. gapMs: 한 바퀴 뒤 멈춰 있는 시간(최소,최대 ms, 그동안 다시 그리지 않음). startPose/endPose: 동작 처음·끝의 자세(sit/lie/run/lift/stand, any는 아무 자세에서나). priority: 클수록 다른 동작을 끊음. queueIfBusy: 더 높은 동작이 재생 중이면 끝난 뒤에 재생. offsets: 칸별 보정(칸 번호: [가로, 세로], 원본 256 칸 기준 px).",
+  "frameSize": 256,
+  "columns": 4,
+  "displaySize": 192,
+  "crossfadeMs": 150,
+  "order": ["idle", "sleep", "wakeup", "question", "approve", "reject", "complete", "danger", "tracking", "click", "dragged", "anxious", "hurry", "memo"],
+  "animations": {
+    "idle":     { "label": "Idle (쉬는 중)", "sheet": "idle.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 5, "mode": "loop", "gapMs": [1500, 4000], "priority": 0, "startPose": "sit", "endPose": "sit" },
+    "sleep":    { "label": "Sleep (졸기)", "sheet": "sleep.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "introCount": 4, "fps": 3, "mode": "loop", "priority": 0, "startPose": "sit", "endPose": "lie", "loopPose": "lie" },
+    "wakeup":   { "label": "Wakeup (깨어남)", "sheet": "wakeup.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 8, "mode": "once", "priority": 55, "startPose": "lie", "endPose": "sit" },
+    "question": { "label": "Question (질문 도착)", "sheet": "question.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 8, "mode": "hold", "priority": 50, "startPose": "sit", "endPose": "sit" },
+    "approve":  { "label": "Approve (허용)", "sheet": "approve.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 10, "mode": "once", "priority": 60, "startPose": "sit", "endPose": "sit" },
+    "reject":   { "label": "Reject (거부)", "sheet": "reject.png", "frames": [0,2,4,2,6,3,5,7,8,9,10,11], "note": "귀가 깜빡거리지 않게 순서를 바꿈: 고개 흔들기 → 귀 내림 → 복귀", "fps": 8, "mode": "once", "priority": 60, "startPose": "sit", "endPose": "sit" },
+    "complete": { "label": "Complete (작업 끝)", "sheet": "complete.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 9, "mode": "once", "priority": 30, "queueIfBusy": true, "startPose": "sit", "endPose": "sit" },
+    "danger":   { "label": "Danger (위험)", "sheet": "danger.png", "frames": [0,1,2,3,4,5,6,7,8], "introCount": 6, "pingpong": true, "outro": [9,10,11], "fps": 8, "mode": "loop", "priority": 90, "startPose": "any", "endPose": "sit", "loopPose": "stand" },
+    "tracking": { "label": "Tracking (마우스 따라보기)", "sheet": "tracking.png", "frames": [0], "fps": 1, "mode": "static", "priority": 10, "startPose": "sit", "endPose": "sit" },
+    "click":    { "label": "Click (클릭 반응)", "sheet": "click.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 10, "mode": "once", "priority": 20, "startPose": "sit", "endPose": "sit" },
+    "dragged":  { "label": "Dragged (끌려가는 중)", "sheet": "dragged.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 10, "mode": "loop", "priority": 70, "startPose": "lift", "endPose": "lift" },
+    "anxious":  { "label": "Anxious (초조)", "sheet": "anxious.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 6, "mode": "loop", "priority": 40, "startPose": "sit", "endPose": "sit" },
+    "hurry":    { "label": "Hurry (서두름)", "sheet": "hurry.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 12, "mode": "loop", "priority": 45, "startPose": "run", "endPose": "run" },
+    "memo":     { "label": "Memo (메모 작성 지켜봄)", "sheet": "memo.png", "frames": [0,1,2,3,4,5,6,7,8,9,10,11], "fps": 4, "mode": "loop", "priority": 35, "startPose": "sit", "endPose": "sit" }
+  },
+  "transitions": {
+    "lie->sit": { "play": "wakeup" }
+  },
+  "_gaze설명": "gaze: Tracking 시트에서 각 방향을 보는 칸(0=정면, 1~3=왼쪽, 4~6=오른쪽, 7~8=위, 9~10=아래, 11=깜빡임). 찡그린 표정 칸(3, 6, 10)은 뺌. 왼쪽·오른쪽은 화면을 보는 사람 기준",
+  "gaze": {
+    "center": [0],
+    "left": [1, 2],
+    "right": [4, 5],
+    "up": [7, 8],
+    "down": [9]
+  },
+  "app": {
+    "sleepAfterMinutes": 10,
+    "hurrySeconds": 20,
+    "anxiousCount": 3,
+    "questionNudgeSeconds": 12,
+    "trackRadius": 260,
+    "trackReleaseMs": 900
+  },
+  "testSequences": [
+    { "name": "Sleep → Wakeup → Question", "steps": ["base:sleep", "wait:5000", "base:question", "wait:6000", "base:idle"] },
+    { "name": "Question → Approve → Complete", "steps": ["base:question", "wait:3000", "once:approve", "once:complete", "wait:6000"] },
+    { "name": "Question → Reject → Idle", "steps": ["base:question", "wait:3000", "once:reject", "base:idle", "wait:5000"] },
+    { "name": "Idle → Anxious → Hurry → Idle", "steps": ["base:idle", "wait:1500", "base:anxious", "wait:3000", "base:hurry", "wait:3000", "base:idle", "wait:3000"] },
+    { "name": "Idle → Click → Idle", "steps": ["base:idle", "wait:1000", "once:click", "wait:4000"] },
+    { "name": "아무 상태 → Danger", "steps": ["base:hurry", "wait:2000", "base:danger", "wait:4000", "base:idle", "wait:4000"] }
+  ]
+}
