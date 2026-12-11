@@ -4,7 +4,7 @@ Claude Code가 허용을 물을 때, 화면 위 작은 여우가 말풍선으로
 
 [English](README.md)
 
-<!-- 스크린샷은 나중에 넣습니다 -->
+<img src="docs/screenshot.ko.png" width="449" alt="여우가 거부, 메모 추가, 허용, 항상 허용 버튼과 함께 허용 질문을 보여 주는 화면">
 
 ## 기능
 

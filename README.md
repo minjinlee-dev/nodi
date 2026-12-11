@@ -4,7 +4,7 @@ A small desktop fox that shows Claude Code permission prompts in a speech bubble
 
 [한국어](README.ko.md)
 
-<!-- Screenshot to be added -->
+<img src="docs/screenshot.png" width="449" alt="A fox showing a Claude Code permission prompt with Deny, Add note, Allow and Always allow buttons">
 
 ## Features
 
